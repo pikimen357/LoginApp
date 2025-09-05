@@ -7,7 +7,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.loginapp.databinding.ActivityRegisterBinding
-//import kotlin.io.root
 
 class Register : AppCompatActivity() {
 
@@ -39,10 +38,28 @@ class Register : AppCompatActivity() {
                     etPhone.text.toString())
 
                 startActivity(intentToMainActivity)
+            }
 
+            // Tambahkan OnClickListener untuk TextView login link
+            tvLoginLink.setOnClickListener {
+                val intentToLogin = Intent(this@Register, Login::class.java)
+                startActivity(intentToLogin)
+            }
+
+            // Tambahkan efek underline saat ditekan
+            tvLoginLink.setOnTouchListener { view, event ->
+                when (event.action) {
+                    android.view.MotionEvent.ACTION_DOWN -> {
+                        tvLoginLink.paintFlags = tvLoginLink.paintFlags or android.graphics.Paint.UNDERLINE_TEXT_FLAG
+                        tvLoginLink.alpha = 0.7f
+                    }
+                    android.view.MotionEvent.ACTION_UP, android.view.MotionEvent.ACTION_CANCEL -> {
+                        tvLoginLink.paintFlags = tvLoginLink.paintFlags and android.graphics.Paint.UNDERLINE_TEXT_FLAG.inv()
+                        tvLoginLink.alpha = 1.0f
+                    }
+                }
+                false // Return false agar OnClickListener tetap berfungsi
             }
         }
-
-
     }
 }

@@ -18,11 +18,10 @@
         android:textColor="#2D3748"
         android:textSize="32sp"
         android:textStyle="bold"
+        android:layout_marginTop="80dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/ll_form_container"
-        app:layout_constraintVertical_chainStyle="packed" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <!-- Form Container -->
     <LinearLayout
@@ -30,41 +29,68 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:layout_marginTop="60dp"
+        android:layout_marginTop="70dp"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tv_login_title"
-        app:layout_constraintBottom_toTopOf="@id/btn_login">
+        app:layout_constraintTop_toBottomOf="@id/tv_login_title">
 
         <!-- Username Field -->
-        <EditText
-            android:id="@+id/et_username"
+        <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:background="@drawable/edittext_background"
-            android:hint="Username"
-            android:textColorHint="#9CA3AF"
-            android:textColor="#2D3748"
-            android:textSize="16sp"
-            android:paddingHorizontal="16dp"
-            android:paddingVertical="16dp"
-            android:inputType="text"
-            android:layout_marginBottom="16dp" />
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:boxStrokeColor="#667EEA"
+            app:boxStrokeWidth="2dp"
+            app:boxCornerRadiusTopStart="12dp"
+            app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp"
+            app:boxCornerRadiusBottomEnd="12dp"
+            app:hintTextColor="#667EEA"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_username"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Username"
+                android:textColor="#2D3748"
+                android:textColorHint="#9CA3AF"
+                android:textSize="16sp"
+                android:paddingVertical="16dp"
+                android:inputType="text" />
+
+        </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Password Field -->
-        <EditText
-            android:id="@+id/et_password"
+        <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:background="@drawable/edittext_background"
-            android:hint="Password"
-            android:textColorHint="#9CA3AF"
-            android:textColor="#2D3748"
-            android:textSize="16sp"
-            android:paddingHorizontal="16dp"
-            android:paddingVertical="16dp"
-            android:inputType="textPassword"
-            android:layout_marginBottom="20dp" />
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            app:boxStrokeColor="#667EEA"
+            app:boxStrokeWidth="2dp"
+            app:boxCornerRadiusTopStart="12dp"
+            app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp"
+            app:boxCornerRadiusBottomEnd="12dp"
+            app:hintTextColor="#667EEA"
+            app:passwordToggleEnabled="true"
+            app:passwordToggleTint="#667EEA"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_password"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Password"
+                android:textColor="#2D3748"
+                android:textColorHint="#9CA3AF"
+                android:textSize="16sp"
+                android:paddingVertical="16dp"
+                android:inputType="textPassword" />
+
+        </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Remember Me and Forgot Password Container -->
         <LinearLayout
@@ -72,7 +98,7 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:layout_marginBottom="40dp">
+            android:layout_marginBottom="32dp">
 
             <!-- Remember Me Checkbox -->
             <LinearLayout
@@ -103,45 +129,71 @@
                 android:id="@+id/tv_forgot_password"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Forgot Password ?"
+                android:text="Forgot Password?"
                 android:textColor="#667EEA"
                 android:textSize="14sp"
                 android:clickable="true"
-                android:focusable="true" />
+                android:focusable="true"
+                android:background="?android:attr/selectableItemBackground"
+                android:padding="8dp" />
 
         </LinearLayout>
 
     </LinearLayout>
 
     <!-- Login Button -->
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_login"
         android:layout_width="0dp"
         android:layout_height="56dp"
-        android:background="@drawable/button_background"
         android:text="Login"
         android:textColor="#FFFFFF"
+        android:background="@drawable/button_background"
         android:textSize="18sp"
         android:textStyle="bold"
-        android:layout_marginBottom="24dp"
-        app:layout_constraintBottom_toTopOf="@id/tv_register_link"
+        android:backgroundTint="#667EEA"
+        app:cornerRadius="12dp"
+        app:elevation="4dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="32dp"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp"
+        app:layout_constraintTop_toBottomOf="@id/ll_form_container"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <!-- Register Link -->
-    <TextView
-        android:id="@+id/tv_register_link"
+    <!-- Register Link Container -->
+    <LinearLayout
+        android:id="@+id/ll_register_container"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textColor="#6B7280"
-        android:textSize="16sp"
-        android:layout_marginBottom="40dp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toBottomOf="@id/btn_login"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
-        <![CDATA[New Member? <font color="#667EEA">Register</font>]]>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Belum punya akun? "
+            android:textColor="#6B7280"
+            android:textSize="16sp" />
 
-    </TextView>
+        <TextView
+            android:id="@+id/tv_register_link"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Register"
+            android:textColor="#667EEA"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?android:attr/selectableItemBackground"
+            android:padding="8dp" />
+
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
